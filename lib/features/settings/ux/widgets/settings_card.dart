@@ -19,13 +19,12 @@ class SettingsCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    final radius = BorderRadius.circular(SettingsDimens.cardRadius);
+    // The shadows live on the outer DecoratedBox; the fill is a Material so
+    // ListTiles inside can paint their background and ink splashes on it.
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: scheme.surface,
-        borderRadius: BorderRadius.circular(SettingsDimens.cardRadius),
-        border: Border.all(
-          color: scheme.outlineVariant.withValues(alpha: 0.5),
-        ),
+        borderRadius: radius,
         boxShadow: [
           BoxShadow(
             color: scheme.shadow.withValues(alpha: 0.08),
@@ -39,17 +38,27 @@ class SettingsCard extends StatelessWidget {
           ),
         ],
       ),
-      child: Padding(
-        padding: const EdgeInsets.all(SettingsDimens.cardPadding),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            SectionTitle(title, icon: icon),
-            for (final child in children) ...[
-              const Divider(height: SettingsDimens.rowGap),
-              child,
+      child: Material(
+        color: scheme.surface,
+        clipBehavior: Clip.antiAlias,
+        shape: RoundedRectangleBorder(
+          borderRadius: radius,
+          side: BorderSide(
+            color: scheme.outlineVariant.withValues(alpha: 0.5),
+          ),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(SettingsDimens.cardPadding),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SectionTitle(title, icon: icon),
+              for (final child in children) ...[
+                const Divider(height: SettingsDimens.rowGap),
+                child,
+              ],
             ],
-          ],
+          ),
         ),
       ),
     );

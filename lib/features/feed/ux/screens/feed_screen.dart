@@ -44,8 +44,8 @@ class FeedScreen extends StatelessWidget {
           builder: (context, status, _) => switch (status) {
             FeedStatus.loading =>
               const Center(child: CircularProgressIndicator()),
-            FeedStatus.failed => FeedFailedView(viewModel: viewModel),
-            FeedStatus.ready => FeedReadyView(viewModel: viewModel),
+            FeedStatus.failed => const FeedFailedView(),
+            FeedStatus.ready => const FeedReadyView(),
           },
         ),
       ),

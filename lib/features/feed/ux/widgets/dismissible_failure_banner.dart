@@ -7,12 +7,11 @@ import 'package:ripple/ripple.dart';
 /// Remembers which failure the user dismissed. A new failure is a new object,
 /// so it shows again; the next success clears it from the ViewModel.
 class DismissibleFailureBanner extends StatelessWidget {
-  const DismissibleFailureBanner({super.key, required this.viewModel});
-
-  final FeedViewModel viewModel;
+  const DismissibleFailureBanner({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final viewModel = context.of<FeedViewModel>();
     return Local<AppFailure?>(
       initial: null,
       builder: (context, dismissed, _) => Observer<AppFailure?>(

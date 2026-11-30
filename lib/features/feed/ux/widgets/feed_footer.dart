@@ -6,12 +6,11 @@ import 'package:ripple/ripple.dart';
 
 /// The last list item: a spinner while loading more, a note at the end.
 class FeedFooter extends StatelessWidget {
-  const FeedFooter({super.key, required this.viewModel});
-
-  final FeedViewModel viewModel;
+  const FeedFooter({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final viewModel = context.of<FeedViewModel>();
     return ObserverAll(
       signals: [viewModel.isLoadingMore, viewModel.hasMore],
       builder: (context, _) {

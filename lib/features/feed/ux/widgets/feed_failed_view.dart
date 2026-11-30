@@ -8,12 +8,11 @@ import 'package:ripple/ripple.dart';
 
 /// Shown when a load failed and there is nothing on screen to keep.
 class FeedFailedView extends StatelessWidget {
-  const FeedFailedView({super.key, required this.viewModel});
-
-  final FeedViewModel viewModel;
+  const FeedFailedView({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final viewModel = context.of<FeedViewModel>();
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(FeedDimens.pagePadding),

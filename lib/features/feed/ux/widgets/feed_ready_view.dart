@@ -12,9 +12,7 @@ import 'package:url_launcher/url_launcher.dart';
 /// The list, with pull-to-refresh, infinite scroll, a failure banner and a
 /// back-to-top button.
 class FeedReadyView extends StatefulWidget {
-  const FeedReadyView({super.key, required this.viewModel});
-
-  final FeedViewModel viewModel;
+  const FeedReadyView({super.key});
 
   @override
   State<FeedReadyView> createState() => _FeedReadyViewState();
@@ -27,7 +25,7 @@ class _FeedReadyViewState extends State<FeedReadyView>
   late final controller = own(ScrollController());
   late final showToTop = signal(false, label: 'feed.showToTop');
 
-  FeedViewModel get _vm => widget.viewModel;
+  FeedViewModel get _vm => context.of<FeedViewModel>();
 
   bool _onScroll(ScrollNotification notification) {
     final metrics = notification.metrics;
@@ -62,7 +60,7 @@ class _FeedReadyViewState extends State<FeedReadyView>
       children: [
         Column(
           children: [
-            DismissibleFailureBanner(viewModel: _vm),
+            const DismissibleFailureBanner(),
             Expanded(
               child: NotificationListener<ScrollNotification>(
                 onNotification: _onScroll,
@@ -81,7 +79,7 @@ class _FeedReadyViewState extends State<FeedReadyView>
                         itemCount: stories.length + 1,
                         itemBuilder: (context, index) {
                           if (index == stories.length) {
-                            return FeedFooter(viewModel: _vm);
+                            return const FeedFooter();
                           }
                           final story = stories[index];
                           return StoryTile(

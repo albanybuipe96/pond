@@ -11,6 +11,7 @@ import 'package:pond/core/result/result.dart';
 import 'package:pond/core/storage/app_database.dart';
 import 'package:pond/core/storage/key_value_store_adapter.dart';
 import 'package:pond/core/storage/prefs_key_value_store.dart';
+import 'package:pond/features/shared/platform/repositories/app_settings.dart';
 import 'package:ripple/ripple.dart';
 
 /// Builds everything the app needs before the first frame. Failures come
@@ -44,8 +45,18 @@ Future<Result<AppDependencies>> bootstrap() async {
     memory: MemoryCacheStore(maxEntries: AppConfig.cacheMemoryEntries),
     persistent: DbCacheStore(database),
   );
+
   // Housekeeping only: a failed prune must not stop the app from starting.
   await cache.prune(maxEntries: AppConfig.cacheMaxEntries);
+
+  final rippleStore = KeyValueStoreAdapter(prefs);
+
+  final settings = AppSettings(
+    store: rippleStore,
+    onError: (error, stackTrace) => debugPrint('settings error: $error'),
+  );
+
+  await settings.ready; // stored values are applied before the first frame
 
   final LogCallback? log = kDebugMode ? debugPrint : null;
   ApiClient clientFor(Uri baseUrl) => ApiClient(
@@ -58,6 +69,7 @@ Future<Result<AppDependencies>> bootstrap() async {
     rippleStore: KeyValueStoreAdapter(prefs),
     database: database,
     cache: cache,
+    settings: settings,
     hackerNewsClient: clientFor(AppConfig.hackerNewsBaseUrl),
     algoliaClient: clientFor(AppConfig.hnAlgoliaBaseUrl),
   ));

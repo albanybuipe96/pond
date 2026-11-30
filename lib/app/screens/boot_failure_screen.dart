@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
 
 class BootFailureScreen extends StatelessWidget {
-  const BootFailureScreen({required this.message, required this.onRetry});
+  const BootFailureScreen({
+    super.key,
+    required this.message,
+    required this.onRetry,
+  });
 
   final String message;
   final VoidCallback onRetry;

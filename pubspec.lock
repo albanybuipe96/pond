@@ -244,8 +244,8 @@ packages:
     dependency: "direct main"
     description:
       path: "."
-      ref: HEAD
-      resolved-ref: a41e894809771ebd25780b0cff15c271f5842287
+      ref: dev
+      resolved-ref: "065dc5316d80a9b7fa896a9c5e8fe01b60416a96"
       url: "https://github.com/albanybuipe96/ripple.git"
     source: git
     version: "0.0.1"

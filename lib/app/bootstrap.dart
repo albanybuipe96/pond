@@ -14,6 +14,10 @@ import 'package:pond/core/storage/prefs_key_value_store.dart';
 import 'package:pond/features/feed/platform/datasource/api/hacker_news_api.dart';
 import 'package:pond/features/feed/platform/datasource/persistence/hn_cache.dart';
 import 'package:pond/features/feed/platform/repositories/feed_repository.dart';
+import 'package:pond/features/search/platform/datasource/api/algolia_api.dart';
+import 'package:pond/features/search/platform/datasource/persistence/recent_searches.dart';
+import 'package:pond/features/search/platform/datasource/persistence/search_cache.dart';
+import 'package:pond/features/search/platform/repositories/search_repository.dart';
 import 'package:pond/features/shared/platform/repositories/app_settings.dart';
 import 'package:ripple/ripple.dart';
 
@@ -61,6 +65,12 @@ Future<Result<AppDependencies>> bootstrap() async {
 
   await settings.ready; // stored values are applied before the first frame
 
+  final recentSearches = RecentSearches(
+    store: rippleStore,
+    onError: (error, stackTrace) => debugPrint('recent searches error: $error'),
+  );
+  await recentSearches.ready;
+
   final LogCallback? log = kDebugMode ? debugPrint : null;
   ApiClient clientFor(Uri baseUrl) {
     return ApiClient(
@@ -73,6 +83,7 @@ Future<Result<AppDependencies>> bootstrap() async {
   }
 
   final hackerNewsClient = clientFor(AppConfig.hackerNewsBaseUrl);
+  final algoliaClient = clientFor(AppConfig.hnAlgoliaBaseUrl);
 
   return Success<AppDependencies>(
     AppDependencies(
@@ -85,8 +96,13 @@ Future<Result<AppDependencies>> bootstrap() async {
         api: HackerNewsApi(hackerNewsClient),
         cache: HnCache(cache),
       ),
+      searchRepository: SearchRepository(
+        api: AlgoliaApi(algoliaClient),
+        cache: SearchCache(cache),
+      ),
+      recentSearches: recentSearches,
       hackerNewsClient: hackerNewsClient,
-      algoliaClient: clientFor(AppConfig.hnAlgoliaBaseUrl),
+      algoliaClient: algoliaClient,
     ),
   );
 }

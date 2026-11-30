@@ -3,6 +3,8 @@ import 'package:pond/core/network/api_client.dart';
 import 'package:pond/core/storage/app_database.dart';
 import 'package:pond/core/storage/key_value_store.dart';
 import 'package:pond/features/feed/platform/repositories/feed_repository.dart';
+import 'package:pond/features/search/platform/datasource/persistence/recent_searches.dart';
+import 'package:pond/features/search/platform/repositories/search_repository.dart';
 import 'package:pond/features/shared/platform/repositories/app_settings.dart';
 import 'package:ripple/ripple.dart';
 
@@ -14,6 +16,8 @@ class AppDependencies {
     required this.rippleStore,
     required this.database,
     required this.feedRepository,
+    required this.searchRepository,
+    required this.recentSearches,
     required this.cache,
     required this.settings,
     required this.hackerNewsClient,
@@ -21,6 +25,10 @@ class AppDependencies {
   });
 
   final FeedRepository feedRepository;
+  final SearchRepository searchRepository;
+
+  /// Past searches, saved as a PersistedSignal. Disposed with the app.
+  final RecentSearches recentSearches;
 
   final KeyValueStore keyValueStore;
 

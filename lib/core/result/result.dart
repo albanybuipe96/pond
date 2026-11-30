@@ -9,7 +9,7 @@ sealed class Result<T> {
   bool get isFailure => this is Failure<T>;
 
   /// The value when successful, otherwise null.
-  T? get valueOrNull => switch (this) {
+  T? get dataOrNull => switch (this) {
         Success<T>(data:final value) => value,
         Failure<T>() => null,
       };

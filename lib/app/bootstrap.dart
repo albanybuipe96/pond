@@ -1,0 +1,64 @@
+import 'package:flutter/foundation.dart';
+import 'package:pond/app/app_config.dart';
+import 'package:pond/app/app_dependencies.dart';
+import 'package:pond/core/cache/cache_migration.dart';
+import 'package:pond/core/cache/db_cache_store.dart';
+import 'package:pond/core/cache/layered_cache_store.dart';
+import 'package:pond/core/cache/memory_cache_store.dart';
+import 'package:pond/core/network/api_client.dart';
+import 'package:pond/core/network/api_config.dart';
+import 'package:pond/core/result/result.dart';
+import 'package:pond/core/storage/app_database.dart';
+import 'package:pond/core/storage/key_value_store_adapter.dart';
+import 'package:pond/core/storage/prefs_key_value_store.dart';
+import 'package:ripple/ripple.dart';
+
+/// Builds everything the app needs before the first frame. Failures come
+/// back as a Result so the caller can show an error screen with a retry.
+Future<Result<AppDependencies>> bootstrap() async {
+  Ripple.observer = const ColorObserver(); // release builds ignore it
+
+  final PrefsKeyValueStore prefs;
+  switch (await PrefsKeyValueStore.create()) {
+    case Success<PrefsKeyValueStore>(:final data):
+      prefs = data;
+    case Failure<PrefsKeyValueStore>(:final failure):
+      return Failure<AppDependencies>(failure);
+  }
+
+  final AppDatabase database;
+  switch (await AppDatabase.open(
+    name: AppConfig.databaseName,
+    migrations: [
+      cacheMigration,
+      // Feature migrations are added here, starting at version 2.
+    ],
+  )) {
+    case Success<AppDatabase>(:final data):
+      database = data;
+    case Failure<AppDatabase>(:final failure):
+      return Failure<AppDependencies>(failure);
+  }
+
+  final cache = LayeredCacheStore(
+    memory: MemoryCacheStore(maxEntries: AppConfig.cacheMemoryEntries),
+    persistent: DbCacheStore(database),
+  );
+  // Housekeeping only: a failed prune must not stop the app from starting.
+  await cache.prune(maxEntries: AppConfig.cacheMaxEntries);
+
+  final LogCallback? log = kDebugMode ? debugPrint : null;
+  ApiClient clientFor(Uri baseUrl) => ApiClient(
+        config: ApiConfig(baseUrl: baseUrl, timeout: AppConfig.requestTimeout),
+        log: log,
+      );
+
+  return Success<AppDependencies>(AppDependencies(
+    keyValueStore: prefs,
+    rippleStore: KeyValueStoreAdapter(prefs),
+    database: database,
+    cache: cache,
+    hackerNewsClient: clientFor(AppConfig.hackerNewsBaseUrl),
+    algoliaClient: clientFor(AppConfig.hnAlgoliaBaseUrl),
+  ));
+}

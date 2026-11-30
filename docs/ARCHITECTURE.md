@@ -8,8 +8,17 @@ preferences and caching.
 
 ```
 lib/
+  main.dart                 tiny: builds the boot signal and runs BootGate
+  app/                      composition root
+    bootstrap, AppDependencies, BootGate, routes, shell
   core/                     app-wide infrastructure, no feature knowledge
-    config/  network/  storage/  cache/  errors/  utils/
+    config/   AppConfig (API base URLs, timeouts, database name, cache limits)
+    errors/   AppFailure
+    result/   Result<T> (Success / Failure)
+    network/  ApiClient, ApiConfig, RetryPolicy
+    storage/  KeyValueStore, AppDatabase, Migration, ripple Store adapter
+    cache/    layered memory LRU + sqlite cache
+    utils/
   features/
     <feature>/
       platform/             the "model" side of MVVM
@@ -17,10 +26,10 @@ lib/
           api/              remote calls
           persistence/      database, shared prefs
         models/             DTOs and entities
-        repositories/       what viewmodels talk to; hide where data comes from
-        services/           supporting logic used by repositories
+        repositories/       what ViewModels talk to; hide where data comes from
+        services/           supporting logic that is not data access
         utils/
-      ux/                   the view + viewmodel side of MVVM
+      ux/                   the view + ViewModel side of MVVM
         screens/            one folder per screen: the screen and its own
                             ViewModel live together
         widgets/  resources/   (strings.dart, dimens.dart, ...)
@@ -28,25 +37,51 @@ lib/
 test/                       mirrors lib/
 ```
 
-## Features (placeholders, nothing built)
+## Features
 
-| Feature    | Intent                                                          |
-|------------|-----------------------------------------------------------------|
-| feed       | Hacker News stories: paginated, cached, searchable              |
-| saved      | Read-later items stored locally with notes and tags             |
-| settings   | Theme, sort order and other preferences                         |
-| stress_lab | Rapid-update lists, bulk operations, rebuild counters           |
+| Feature    | Intent                                                    |
+|------------|-----------------------------------------------------------|
+| feed       | Hacker News stories: paginated, cached, searchable        |
+| saved      | Read-later items stored locally with notes and tags       |
+| settings   | Screen for editing preferences (theme, sort order, ...)   |
+| stress_lab | Rapid-update lists, bulk operations, rebuild counters     |
+| shared     | Story entity, AppSettings (the PersistedSignals)          |
 
 ## Rules
 
-1. Views never talk to repositories, services or datasources. They read
+1. Views never talk to repositories, services or datasources. They observe
    ViewModel state only.
-2. ViewModels never import Flutter widgets, and each lives beside its screen.
+2. ViewModels never import widgets, and each lives beside its screen.
 3. Repositories are the only layer that combines api, persistence and cache.
-   Exact responsibilities of repositories versus services: to be settled.
+   Services hold logic that is not data access (for example, cache policy
+   helpers or the stress-lab tick generator).
 4. A feature may depend on `core` and `shared`, never on another feature.
-5. Dependencies are passed through constructors (no locator, no DI package).
+5. Dependencies are passed through constructors. `lib/app` is the only place
+   that builds the object graph: `bootstrap` creates `AppDependencies`, and
+   the route table builds each screen's ViewModel.
+6. Failures are values. The data layer returns `Result<T>` carrying an
+   `AppFailure`; exceptions do not escape it. The one deliberate throw is the
+   boot adapter, which hands a failure to ripple's `AsyncSignal`.
 
-## Open decisions
+## Decisions
 
-Tracked in the conversation; record each one here when settled.
+| Area        | Decision                                                            |
+|-------------|---------------------------------------------------------------------|
+| Errors      | Sealed `Result<T>`; five failure categories (network, server,       |
+|             | parse, storage, unknown)                                            |
+| HTTP        | `http` package behind `ApiClient`; one client per API; GET retries  |
+|             | up to 2 times with backoff, other verbs never retry                 |
+| Preferences | `SharedPreferencesWithCache` behind `KeyValueStore`; synchronous    |
+|             | reads, `Result` writes; exposed to ripple through a `Store` adapter |
+| Database    | One sqflite database; features contribute migrations; the cache     |
+|             | owns version 1, feature migrations start at 2                       |
+| Cache       | Memory LRU in front of sqlite, written through; `expiresAt` set at  |
+|             | write time; stale entries are returned and repositories refresh;    |
+|             | oldest rows pruned at startup                                       |
+| Settings    | `AppSettings` in `features/shared` holds the `PersistedSignal`s;    |
+|             | `SettingsViewModel` edits them                                      |
+| Navigation  | Plain Navigator with `onGenerateRoute`; bottom bar with             |
+|             | `IndexedStack` shell                                                |
+| Startup     | `BootGate` driven by a ripple `AsyncSignal`; failure screen with    |
+|             | retry                                                               |
+| Ripple      | Tracked on the `dev` branch                                         |

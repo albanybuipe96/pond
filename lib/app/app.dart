@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:pond/app/app_dependencies.dart';
+import 'package:pond/app/screens/app_shell.dart';
 import 'package:pond/app/theme/app_theme.dart';
-import 'package:pond/features/settings/ux/screens/settings_screen.dart';
-import 'package:pond/features/settings/ux/screens/settings_view_model.dart';
 import 'package:ripple/ripple.dart';
 
 class PondApp extends StatelessWidget {
@@ -20,10 +19,7 @@ class PondApp extends StatelessWidget {
         themeMode: mode,
         theme: AppTheme.light(),
         darkTheme: AppTheme.dark(),
-        home: ViewModelScope<SettingsViewModel>(
-          create: () => SettingsViewModel(settings),
-          builder: (context, viewModel) => SettingsScreen(viewModel: viewModel),
-        ),
+        home: AppShell(dependencies: dependencies),
       ),
     );
   }

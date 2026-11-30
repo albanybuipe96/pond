@@ -7,6 +7,7 @@ abstract final class SettingsStrings {
   static const appearance = 'Appearance';
   static const theme = 'Theme';
   static const compactRows = 'Compact rows';
+  static const compactRowsHint = 'Fit more stories on screen';
   static const feed = 'Feed';
   static const category = 'Category';
   static const sort = 'Sort by';

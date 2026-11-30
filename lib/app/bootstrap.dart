@@ -1,10 +1,10 @@
 import 'package:flutter/foundation.dart';
-import 'package:pond/app/app_config.dart';
 import 'package:pond/app/app_dependencies.dart';
 import 'package:pond/core/cache/cache_migration.dart';
 import 'package:pond/core/cache/db_cache_store.dart';
 import 'package:pond/core/cache/layered_cache_store.dart';
 import 'package:pond/core/cache/memory_cache_store.dart';
+import 'package:pond/core/config/app_config.dart';
 import 'package:pond/core/network/api_client.dart';
 import 'package:pond/core/network/api_config.dart';
 import 'package:pond/core/result/result.dart';

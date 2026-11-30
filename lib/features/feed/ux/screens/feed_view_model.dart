@@ -65,6 +65,9 @@ class FeedViewModel extends ViewModel {
   /// Items on the current page that failed and had no cached copy.
   ReadSignal<int> get failedCount => _failedCount;
 
+  /// The app-wide compact-rows setting, read by the tiles.
+  ReadSignal<bool> get compactRows => _settings.compactRows;
+
   /// [_stories] in the chosen sort. A stable sort, so equal keys stay in
   /// ranked order. Changing the sort never touches the network.
   late final ReadSignal<List<Story>> visibleStories = computed<List<Story>>(

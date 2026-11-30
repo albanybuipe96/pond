@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:pond/features/feed/ux/resources/dimens.dart';
+import 'package:pond/features/shared/ux/resources/story_dimens.dart';
 
 /// A small icon followed by a label, used in a story's meta row.
 class MetaItem extends StatelessWidget {
@@ -19,10 +19,10 @@ class MetaItem extends StatelessWidget {
       children: [
         Icon(
           icon,
-          size: FeedDimens.metaIconSize,
+          size: StoryDimens.metaIconSize,
           color: scheme.onSurfaceVariant,
         ),
-        const SizedBox(width: FeedDimens.metaIconGap),
+        const SizedBox(width: StoryDimens.metaIconGap),
         Text(label, style: style),
       ],
     );

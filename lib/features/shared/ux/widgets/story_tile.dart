@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:pond/features/feed/ux/resources/dimens.dart';
-import 'package:pond/features/feed/ux/resources/strings.dart';
-import 'package:pond/features/feed/ux/widgets/story_meta_row.dart';
 import 'package:pond/features/shared/platform/models/story.dart';
+import 'package:pond/features/shared/ux/resources/story_dimens.dart';
+import 'package:pond/features/shared/ux/resources/story_strings.dart';
+import 'package:pond/features/shared/ux/widgets/story_meta_row.dart';
 
 class StoryTile extends StatelessWidget {
   const StoryTile({
@@ -20,16 +20,16 @@ class StoryTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
-    final radius = BorderRadius.circular(FeedDimens.tileRadius);
+    final radius = BorderRadius.circular(StoryDimens.tileRadius);
     final padding =
-        compact ? FeedDimens.tilePaddingCompact : FeedDimens.tilePadding;
+        compact ? StoryDimens.tilePaddingCompact : StoryDimens.tilePadding;
 
     // Material owns fill, border and clipping so the ink splash is visible.
     return Padding(
       padding: EdgeInsets.symmetric(
-        horizontal: FeedDimens.pagePadding,
+        horizontal: StoryDimens.horizontalMargin,
         vertical:
-            (compact ? FeedDimens.tileGapCompact : FeedDimens.tileGap) / 2,
+            (compact ? StoryDimens.tileGapCompact : StoryDimens.tileGap) / 2,
       ),
       child: Material(
         color: scheme.surface,
@@ -54,7 +54,7 @@ class StoryTile extends StatelessWidget {
                   style: textTheme.titleMedium,
                 ),
                 if (!compact) ...[
-                  const SizedBox(height: FeedDimens.titleGap),
+                  const SizedBox(height: StoryDimens.titleGap),
                   Text(
                     _source(story),
                     maxLines: 1,
@@ -64,7 +64,7 @@ class StoryTile extends StatelessWidget {
                     ),
                   ),
                 ],
-                const SizedBox(height: FeedDimens.titleGap),
+                const SizedBox(height: StoryDimens.titleGap),
                 StoryMetaRow(story: story, compact: compact),
               ],
             ),
@@ -75,9 +75,9 @@ class StoryTile extends StatelessWidget {
   }
 
   static String _source(Story story) {
-    if (story.type == StoryType.job) return FeedStrings.jobLabel;
+    if (story.type == StoryType.job) return StoryStrings.jobLabel;
     final host = story.url == null ? null : Uri.tryParse(story.url!)?.host;
-    if (host == null || host.isEmpty) return FeedStrings.textPostLabel;
+    if (host == null || host.isEmpty) return StoryStrings.textPostLabel;
     return host.startsWith('www.') ? host.substring(4) : host;
   }
 }

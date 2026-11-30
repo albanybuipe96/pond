@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:pond/features/feed/ux/resources/strings.dart';
 import 'package:pond/features/feed/ux/screens/feed_view_model.dart';
-import 'package:pond/features/feed/ux/widgets/story_tile.dart';
 import 'package:pond/features/shared/platform/models/story.dart';
+import 'package:pond/features/shared/ux/widgets/story_tile.dart';
 import 'package:ripple/ripple.dart';
 import 'package:url_launcher/url_launcher.dart';
 

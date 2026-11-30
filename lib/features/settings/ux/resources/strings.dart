@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart' show ThemeMode;
 import 'package:pond/features/shared/platform/models/feed_category.dart';
 import 'package:pond/features/shared/platform/models/story_sort.dart';
+import 'package:pond/features/shared/ux/resources/labels.dart';
 
 abstract final class SettingsStrings {
   static const title = 'Settings';
@@ -19,19 +20,8 @@ abstract final class SettingsStrings {
         ThemeMode.dark => 'Dark',
       };
 
-  static String feedCategory(FeedCategory category) => switch (category) {
-        FeedCategory.top => 'Top',
-        FeedCategory.newest => 'New',
-        FeedCategory.best => 'Best',
-        FeedCategory.ask => 'Ask',
-        FeedCategory.show => 'Show',
-        FeedCategory.jobs => 'Jobs',
-      };
+  static String feedCategory(FeedCategory category) =>
+      SharedLabels.feedCategory(category);
 
-  static String storySort(StorySort sort) => switch (sort) {
-        StorySort.ranked => 'Ranked',
-        StorySort.score => 'Score',
-        StorySort.comments => 'Comments',
-        StorySort.newest => 'Newest',
-      };
+  static String storySort(StorySort sort) => SharedLabels.storySort(sort);
 }

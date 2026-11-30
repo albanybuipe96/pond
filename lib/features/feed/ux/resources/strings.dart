@@ -1,7 +1,9 @@
 import 'package:pond/core/errors/app_failure.dart';
 
 abstract final class FeedStrings {
-  static const title = 'Hacker News';
+  static const title = 'Pond';
+  static const sortTooltip = 'Sort';
+  static const searchTooltip = 'Search (coming soon)';
   static const retry = 'Retry';
   static const dismiss = 'Dismiss';
   static const toTop = 'Back to top';

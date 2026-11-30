@@ -4,6 +4,7 @@ import 'package:pond/core/errors/app_failure.dart';
 import 'package:pond/core/result/result.dart';
 import 'package:pond/features/feed/platform/models/feed_page.dart';
 import 'package:pond/features/feed/platform/repositories/feed_repository.dart';
+import 'package:pond/features/shared/platform/models/feed_category.dart';
 import 'package:pond/features/shared/platform/models/story.dart';
 import 'package:pond/features/shared/platform/models/story_sort.dart';
 import 'package:pond/features/shared/platform/repositories/app_settings.dart';
@@ -67,6 +68,14 @@ class FeedViewModel extends ViewModel {
 
   /// The app-wide compact-rows setting, read by the tiles.
   ReadSignal<bool> get compactRows => _settings.compactRows;
+
+  /// The app-wide category, shown in the header. Changing it is Settings' job.
+  ReadSignal<FeedCategory> get category => _settings.feedCategory;
+
+  ReadSignal<StorySort> get sort => _settings.storySort;
+
+  /// Quick sort from the header menu. Only reorders loaded rows.
+  void setSort(StorySort value) => _settings.storySort.value = value;
 
   /// [_stories] in the chosen sort. A stable sort, so equal keys stay in
   /// ranked order. Changing the sort never touches the network.

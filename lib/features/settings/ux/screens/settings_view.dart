@@ -8,6 +8,7 @@ import 'package:pond/features/settings/ux/widgets/enum_choice_chips.dart';
 import 'package:pond/features/settings/ux/widgets/field_label.dart';
 import 'package:pond/features/shared/platform/models/feed_category.dart';
 import 'package:pond/features/shared/platform/models/story_sort.dart';
+import 'package:pond/features/shared/ux/widgets/pond_header.dart';
 import 'package:pond/features/shared/ux/widgets/rounded_tonal_button.dart';
 import 'package:ripple/ripple.dart';
 
@@ -22,11 +23,10 @@ class SettingsView extends StatelessWidget {
       backgroundColor: background,
       body: CustomScrollView(
         slivers: [
-          SliverAppBar.large(
-            title: const Text(SettingsStrings.title),
+          PondHeader(
+            title: SettingsStrings.title,
+            showMark: false,
             backgroundColor: background,
-            surfaceTintColor: Colors.transparent,
-            scrolledUnderElevation: 0,
           ),
           SliverPadding(
             padding: const EdgeInsets.fromLTRB(

@@ -8,6 +8,7 @@ import 'package:pond/features/settings/ux/widgets/field_label.dart';
 import 'package:pond/features/settings/ux/widgets/settings_card.dart';
 import 'package:pond/features/shared/platform/models/feed_category.dart';
 import 'package:pond/features/shared/platform/models/story_sort.dart';
+import 'package:pond/features/shared/ux/widgets/rounded_tonal_button.dart';
 import 'package:ripple/ripple.dart';
 
 class SettingsScreen extends StatelessWidget {
@@ -135,10 +136,10 @@ class SettingsScreen extends StatelessWidget {
                   width: double.infinity,
                   child: Observer<bool>(
                     signal: viewModel.canReset,
-                    builder: (context, canReset, _) => FilledButton.tonalIcon(
-                      onPressed: canReset ? viewModel.resetToDefaults : null,
+                    builder: (context, canReset, _) => RoundedTonalButton(
+                      label: SettingsStrings.reset,
                       icon: const Icon(SettingsIcons.reset),
-                      label: const Text(SettingsStrings.reset),
+                      onPressed: canReset ? viewModel.resetToDefaults : null,
                     ),
                   ),
                 ),

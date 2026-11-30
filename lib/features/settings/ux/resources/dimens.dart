@@ -9,6 +9,8 @@ abstract final class SettingsDimens {
   static const double segmentPadding = 8;
 
   static const double cardRadius = 20;
+  static const double resetRadius = 8;
+
   static const double cardPadding = 20;
 
   /// Height of the divider between rows in a card (space plus the line).

@@ -245,7 +245,7 @@ packages:
     description:
       path: "."
       ref: dev
-      resolved-ref: "065dc5316d80a9b7fa896a9c5e8fe01b60416a96"
+      resolved-ref: "0ad7c04d29fd3522b61c69d50401fb56dc31ff52"
       url: "https://github.com/albanybuipe96/ripple.git"
     source: git
     version: "0.0.1"

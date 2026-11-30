@@ -1,0 +1,24 @@
+name: pond
+description: A Hacker News reader and stress lab used to test the ripple state-management package.
+publish_to: none
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.5.0
+
+# Dependencies are added one at a time (flutter pub add ...) as each
+# decision is made. Only the framework and ripple are declared up front.
+dependencies:
+  flutter:
+    sdk: flutter
+  ripple:
+    git:
+      url: https://github.com/albanybuipe96/ripple.git
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: any
+
+flutter:
+  uses-material-design: true

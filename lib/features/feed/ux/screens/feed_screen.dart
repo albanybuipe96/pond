@@ -12,16 +12,21 @@ class FeedScreen extends StatelessWidget {
     super.key,
     required this.repository,
     required this.settings,
+    required this.onOpenSearch,
   });
 
   final FeedRepository repository;
   final AppSettings settings;
 
+  /// Pushes the search screen. The shell owns navigation.
+  final VoidCallback onOpenSearch;
+
   @override
   Widget build(BuildContext context) {
     return ViewModelScope<FeedViewModel>(
       create: () => FeedViewModel(repository: repository, settings: settings),
-      builder: (context, _) => const Scaffold(body: FeedView()),
+      builder: (context, _) =>
+          Scaffold(body: FeedView(onOpenSearch: onOpenSearch)),
     );
   }
 }

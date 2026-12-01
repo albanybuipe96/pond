@@ -3,13 +3,12 @@ import 'package:pond/core/errors/app_failure.dart';
 abstract final class FeedStrings {
   static const title = 'Pond';
   static const sortTooltip = 'Sort';
-  static const searchTooltip = 'Search (coming soon)';
+  static const searchTooltip = 'Search';
   static const retry = 'Retry';
   static const dismiss = 'Dismiss';
   static const toTop = 'Back to top';
   static const loadFailed = "Couldn't load the feed";
   static const endOfFeed = "You're all caught up";
-  static const cannotOpen = "Couldn't open that link";
 
   static String failure(AppFailure failure) => switch (failure) {
         NetworkFailure(isTimeout: true) => 'The request timed out.',

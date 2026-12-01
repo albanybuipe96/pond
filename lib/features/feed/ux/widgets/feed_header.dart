@@ -8,20 +8,21 @@ import 'package:pond/features/shared/ux/widgets/pond_header.dart';
 /// Pond's header, with the feed's own pieces: category and sort pills, a sort
 /// menu, a search button and a refresh hairline.
 class FeedHeader extends StatelessWidget {
-  const FeedHeader({super.key});
+  const FeedHeader({super.key, required this.onOpenSearch});
+
+  final VoidCallback onOpenSearch;
 
   @override
   Widget build(BuildContext context) {
     return PondHeader(
       title: FeedStrings.title,
       subtitle: const FeedHeaderSubtitle(),
-      actions: const [
-        SortMenuButton(),
-        // Wired up with Algolia search.
+      actions: [
+        const SortMenuButton(),
         IconButton(
           tooltip: FeedStrings.searchTooltip,
-          onPressed: null,
-          icon: Icon(Icons.search_rounded),
+          onPressed: onOpenSearch,
+          icon: const Icon(Icons.search_rounded),
         ),
       ],
       bottom: const RefreshHairline(),

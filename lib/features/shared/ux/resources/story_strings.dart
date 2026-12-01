@@ -2,6 +2,7 @@
 abstract final class StoryStrings {
   static const jobLabel = 'Job';
   static const textPostLabel = 'Text post';
+  static const cannotOpen = "Couldn't open that link";
 
   static String comments(int count) =>
       count == 1 ? '1 comment' : '$count comments';

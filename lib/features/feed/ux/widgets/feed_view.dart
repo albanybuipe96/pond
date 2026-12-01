@@ -11,7 +11,10 @@ import 'package:ripple/ripple.dart';
 /// [FeedBody] shows. Adds pull-to-refresh, infinite scroll and a
 /// back-to-top button.
 class FeedView extends StatefulWidget {
-  const FeedView({super.key});
+  const FeedView({super.key, required this.onOpenSearch});
+
+  /// Opens the search screen from the header's search button.
+  final VoidCallback onOpenSearch;
 
   @override
   State<FeedView> createState() => _FeedViewState();
@@ -55,10 +58,10 @@ class _FeedViewState extends State<FeedView> with OwnsSignals<FeedView> {
             child: CustomScrollView(
               controller: controller,
               physics: const AlwaysScrollableScrollPhysics(),
-              slivers: const [
-                FeedHeader(),
-                FeedBody(),
-                SliverToBoxAdapter(
+              slivers: [
+                FeedHeader(onOpenSearch: widget.onOpenSearch),
+                const FeedBody(),
+                const SliverToBoxAdapter(
                   child: SizedBox(height: FeedDimens.listBottom),
                 ),
               ],

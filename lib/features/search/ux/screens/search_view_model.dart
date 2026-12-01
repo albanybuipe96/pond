@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/widgets.dart' show TextEditingController;
 import 'package:pond/core/errors/app_failure.dart';
 import 'package:pond/core/result/result.dart';
 import 'package:pond/features/search/platform/datasource/persistence/recent_searches.dart';
@@ -33,7 +34,10 @@ class SearchViewModel extends ViewModel {
     this.debounce = const Duration(milliseconds: 400),
   })  : _repository = repository,
         _recentSearches = recentSearches,
-        _settings = settings;
+        _settings = settings {
+    // Typing (or setting the text) restarts the debounce.
+    effect([_query], _onQueryChanged, label: 'search.query');
+  }
 
   final SearchRepository _repository;
   final RecentSearches _recentSearches;
@@ -42,7 +46,10 @@ class SearchViewModel extends ViewModel {
   /// How long typing must pause before a search starts.
   final Duration debounce;
 
-  late final _query = signal('', label: 'search.query');
+  // A TextSignal is also the TextField's controller, so typing, the clear
+  // button and tapping a recent search all go through one value.
+  late final _query = own(TextSignal('', 'search.query'));
+  late final _searched = signal('', label: 'search.searched');
   late final _order = signal(SearchOrder.relevance, label: 'search.order');
   late final _status = signal(SearchStatus.idle, label: 'search.status');
   late final _stories = own(SignalList<Story>());
@@ -53,6 +60,13 @@ class SearchViewModel extends ViewModel {
 
   /// The text in the box, updated on every keystroke.
   ReadSignal<String> get query => _query;
+
+  /// The controller for the search box.
+  TextEditingController get queryController => _query.controller;
+
+  /// The query whose results are on screen. Differs from [query] while
+  /// typing, until the debounce fires.
+  ReadSignal<String> get searched => _searched;
 
   ReadSignal<SearchOrder> get order => _order;
 
@@ -80,15 +94,13 @@ class SearchViewModel extends ViewModel {
 
   Timer? _debounceTimer;
   StreamSubscription<Result<SearchPage>>? _subscription;
-  String _activeQuery = '';
+  String get _activeQuery => _searched.value;
   bool _busy = false;
   int _nextPage = 0;
 
-  /// Called on every keystroke. Searches once typing pauses for [debounce].
-  void setQuery(String text) {
-    _query.value = text;
+  void _onQueryChanged() {
     _debounceTimer?.cancel();
-    final trimmed = text.trim();
+    final trimmed = _query.value.trim();
     if (trimmed.isEmpty) {
       _reset();
       return;
@@ -135,12 +147,12 @@ class SearchViewModel extends ViewModel {
   void clearRecent() => _recentSearches.clear();
 
   /// The clear button in the box.
-  void clearQuery() => setQuery('');
+  void clearQuery() => _query.value = '';
 
   void _startSearch() {
     final text = _query.value.trim();
     if (text.isEmpty) return;
-    _activeQuery = text;
+    _searched.value = text;
     _nextPage = 0;
     // Rows from another query or order would be misleading under this one.
     Batch.run(() {
@@ -155,7 +167,7 @@ class SearchViewModel extends ViewModel {
 
   void _reset() {
     _cancelCurrent();
-    _activeQuery = '';
+    _searched.value = '';
     _nextPage = 0;
     Batch.run(() {
       _stories.clear();

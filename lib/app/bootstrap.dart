@@ -14,6 +14,7 @@ import 'package:pond/core/storage/prefs_key_value_store.dart';
 import 'package:pond/features/feed/platform/datasource/api/hacker_news_api.dart';
 import 'package:pond/features/feed/platform/datasource/persistence/hn_cache.dart';
 import 'package:pond/features/feed/platform/repositories/feed_repository.dart';
+import 'package:pond/features/saved/platform/datasource/persistence/saved_migration.dart';
 import 'package:pond/features/search/platform/datasource/api/algolia_api.dart';
 import 'package:pond/features/search/platform/datasource/persistence/recent_searches.dart';
 import 'package:pond/features/search/platform/datasource/persistence/search_cache.dart';
@@ -40,6 +41,7 @@ Future<Result<AppDependencies>> bootstrap() async {
     migrations: [
       cacheMigration,
       // Feature migrations are added here, starting at version 2.
+      savedMigration,
     ],
   )) {
     case Success<AppDatabase>(:final data):
